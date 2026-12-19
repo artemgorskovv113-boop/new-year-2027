@@ -1,18 +1,21 @@
 /* =====================================================================
-   Цвета и настройки оформления (легко поменять в одном месте)
+   Розовая палитра с котиками (легко менять в одном месте)
    ===================================================================== */
 :root {
-  --bg-top: #0b132b;
-  --bg-mid: #16223f;
-  --bg-bottom: #1e2d52;
-  --card-bg: rgba(255, 255, 255, 0.08);
-  --card-border: rgba(255, 255, 255, 0.16);
-  --text-main: #f8f9fc;
-  --text-muted: rgba(248, 249, 252, 0.78);
-  --accent-gold: #f4c95d;
-  --accent-rose: #f6b8c8;
-  --shadow: 0 18px 42px rgba(4, 9, 24, 0.42);
-  --radius-lg: 24px;
+  --bg-top: #ffd9e8;
+  --bg-mid: #ffe8f2;
+  --bg-bottom: #f4d8f3;
+  --card-bg: rgba(255, 250, 253, 0.9);
+  --card-border: rgba(235, 148, 184, 0.42);
+  --text-main: #4c2738;
+  --text-muted: #79495f;
+  --accent-pink: #ef6396;
+  --accent-pink-deep: #d6457b;
+  --accent-soft: #ffbfd6;
+  --accent-gold: #f5b642;
+  --shadow: 0 14px 32px rgba(176, 86, 125, 0.16);
+  --shadow-soft: 0 8px 20px rgba(176, 86, 125, 0.12);
+  --radius-lg: 26px;
   --radius-md: 18px;
 }
 
@@ -32,11 +35,7 @@ body {
   min-height: 100svh;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color: var(--text-main);
-  background:
-    radial-gradient(circle at 20% 8%, rgba(244, 201, 93, 0.16), transparent 42%),
-    radial-gradient(circle at 85% 22%, rgba(246, 184, 200, 0.14), transparent 40%),
-    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
-  background-attachment: fixed;
+  background: linear-gradient(170deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bottom) 100%);
   line-height: 1.6;
   overflow-x: hidden;
   padding:
@@ -46,7 +45,19 @@ body {
     env(safe-area-inset-left, 0px);
 }
 
-/* Фоновые холсты для снега и конфетти */
+/* Повторяющийся нежный фон с пушин-котиками, лапками и сердечками */
+.cat-pattern-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("images/kawaii-cats-bg.svg");
+  background-size: 240px 240px;
+  background-repeat: repeat;
+  transform: translateZ(0);
+}
+
+/* GPU-холсты для плавных снежинок и конфетти */
 #snow-canvas,
 #confetti-canvas {
   position: fixed;
@@ -54,6 +65,8 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  transform: translateZ(0);
+  will-change: transform;
 }
 
 #snow-canvas {
@@ -64,7 +77,7 @@ body {
   z-index: 30;
 }
 
-/* Кнопка снега */
+/* Кнопка снежинок */
 .snow-toggle {
   position: fixed;
   top: calc(14px + env(safe-area-inset-top, 0px));
@@ -73,16 +86,15 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid var(--card-border);
-  background: rgba(11, 19, 43, 0.62);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: var(--text-main);
+  border: 1.5px solid var(--card-border);
+  background: rgba(255, 250, 253, 0.92);
+  color: var(--accent-pink-deep);
   font-size: 1.15rem;
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .snow-toggle:active {
@@ -93,135 +105,125 @@ body {
   opacity: 0.45;
 }
 
-/* Основная колонка — удобно и на телефоне, и на компьютере */
+/* Основная колонка */
 .page {
   position: relative;
   z-index: 2;
   width: 100%;
   max-width: 520px;
   margin: 0 auto;
-  padding: 28px 18px 42px;
+  padding: 24px 18px 42px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 32px;
 }
 
 /* =====================================================================
    Главный экран
    ===================================================================== */
 .hero {
-  min-height: calc(100svh - 56px);
+  min-height: calc(100svh - 48px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 24px 4px 12px;
+  padding: 18px 4px 12px;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 16px;
+  padding: 7px 18px;
   border-radius: 999px;
-  background: rgba(244, 201, 93, 0.16);
-  border: 1px solid rgba(244, 201, 93, 0.42);
-  color: var(--accent-gold);
-  font-size: 0.88rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  margin-bottom: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(239, 99, 150, 0.35);
+  color: var(--accent-pink-deep);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-soft);
 }
 
 .hero-title {
-  margin: 0 0 12px;
-  font-size: clamp(2rem, 8.2vw, 2.75rem);
-  line-height: 1.14;
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 8.2vw, 2.7rem);
+  line-height: 1.16;
   letter-spacing: -0.02em;
-  font-weight: 700;
-  background: linear-gradient(180deg, #ffffff 0%, #f7e6c4 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-weight: 800;
+  color: var(--text-main);
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.85);
 }
 
 .hero-subtitle {
-  margin: 0 0 24px;
+  margin: 0 0 22px;
   max-width: 34ch;
   color: var(--text-muted);
   font-size: 1rem;
+  font-weight: 500;
+}
+
+.hero-photo-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 330px;
+  padding: 10px 10px 18px;
+  background: #ffffff;
+  border-radius: 26px;
+  border: 1.5px solid var(--card-border);
+  box-shadow: var(--shadow);
+}
+
+.tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(255, 190, 215, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 4px;
+  z-index: 3;
 }
 
 .hero-photo-frame {
   position: relative;
   width: 100%;
-  max-width: 360px;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-lg);
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
   overflow: hidden;
-  border: 1px solid var(--card-border);
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: var(--shadow);
+  background: #fce4ee;
   cursor: pointer;
 }
 
-.hero-photo-frame img,
-.gallery-item img {
+.hero-photo-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 35%;
   display: block;
 }
 
-.hero-photo-frame.is-missing img,
-.gallery-item.is-missing img {
-  display: none;
-}
-
-.photo-placeholder {
+.corner-kitty {
   position: absolute;
-  inset: 0;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 20px;
-  text-align: center;
-  background:
-    radial-gradient(circle at 30% 25%, rgba(244, 201, 93, 0.16), transparent 55%),
-    linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
-  color: var(--text-muted);
-}
-
-.hero-photo-frame.is-missing .photo-placeholder,
-.gallery-item.is-missing .photo-placeholder {
-  display: flex;
-}
-
-.placeholder-icon {
-  font-size: 2rem;
-  opacity: 0.9;
-}
-
-.placeholder-label {
-  font-weight: 600;
-  font-size: 0.98rem;
-  color: var(--text-main);
-}
-
-.placeholder-hint {
-  font-size: 0.78rem;
-  opacity: 0.75;
+  right: -14px;
+  bottom: -18px;
+  width: 92px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(130, 62, 92, 0.2));
 }
 
 .scroll-hint {
-  margin-top: 22px;
+  margin-top: 28px;
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
+  font-weight: 600;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -232,8 +234,8 @@ body {
 
 .scroll-arrow {
   display: inline-block;
-  font-size: 1.15rem;
-  color: var(--accent-gold);
+  font-size: 1.2rem;
+  color: var(--accent-pink);
   animation: gentle-bounce 2s ease-in-out infinite;
 }
 
@@ -243,30 +245,38 @@ body {
 }
 
 /* =====================================================================
-   Общие карточки и заголовки
+   Карточки (без тяжёлого blur — чтобы снег летал на 60/120fps)
    ===================================================================== */
 .card {
   position: relative;
-  padding: 26px 22px;
+  padding: 28px 22px;
   border-radius: var(--radius-lg);
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid var(--card-border);
   box-shadow: var(--shadow);
 }
 
-.card-accent {
-  text-align: center;
-  font-size: 1.3rem;
-  color: var(--accent-gold);
-  margin-bottom: 6px;
+.letter-card {
+  margin-top: 32px;
+  padding-top: 34px;
+}
+
+.letter-kitty {
+  position: absolute;
+  top: -54px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 112px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(130, 62, 92, 0.16));
 }
 
 .section-title {
   margin: 0 0 10px;
   text-align: center;
   font-size: 1.5rem;
+  font-weight: 800;
   line-height: 1.25;
   color: var(--text-main);
 }
@@ -276,13 +286,14 @@ body {
   text-align: center;
   color: var(--text-muted);
   font-size: 0.95rem;
+  font-weight: 500;
 }
 
 /* Письмо */
 .letter-body p {
   margin: 0 0 14px;
   font-size: 1rem;
-  color: rgba(248, 249, 252, 0.92);
+  color: var(--text-main);
 }
 
 .letter-body p:last-child {
@@ -292,32 +303,32 @@ body {
 .letter-signature {
   margin: 18px 0 0;
   text-align: right;
-  font-weight: 600;
-  color: var(--accent-gold);
-  font-size: 1rem;
+  font-weight: 800;
+  color: var(--accent-pink-deep);
+  font-size: 1.05rem;
 }
 
 /* =====================================================================
-   Галерея
+   Галерея (все 5 фото аккуратно, 2×2 + 1 центрированное полароид-фото)
    ===================================================================== */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  gap: 14px;
 }
 
 .gallery-item {
   position: relative;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--card-border);
-  background: var(--card-bg);
-  box-shadow: 0 10px 26px rgba(4, 9, 24, 0.3);
+  border: 1.5px solid var(--card-border);
+  background: #ffffff;
+  box-shadow: var(--shadow-soft);
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  padding: 0;
-  text-align: left;
+  padding: 6px 6px 0;
+  text-align: center;
   color: inherit;
   transition: transform 0.2s ease;
 }
@@ -326,27 +337,36 @@ body {
   transform: scale(0.97);
 }
 
-.gallery-item.is-wide {
+.gallery-item.is-featured {
   grid-column: 1 / -1;
+  width: 100%;
+  max-width: 280px;
+  justify-self: center;
+  padding: 8px 8px 0;
 }
 
 .gallery-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
+  border-radius: 13px;
   overflow: hidden;
+  background: #fce4ee;
 }
 
-.gallery-item.is-wide .gallery-media {
-  aspect-ratio: 16 / 10;
+.gallery-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .gallery-caption {
-  padding: 10px 12px;
-  font-size: 0.85rem;
-  line-height: 1.35;
+  padding: 9px 6px 11px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.32;
   color: var(--text-muted);
-  background: rgba(11, 19, 43, 0.45);
 }
 
 /* =====================================================================
@@ -363,10 +383,8 @@ body {
   min-height: 76px;
   padding: 16px 18px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--card-border);
+  border: 1.5px solid var(--card-border);
   background: var(--card-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   color: var(--text-main);
   text-align: left;
   cursor: pointer;
@@ -374,7 +392,8 @@ body {
   align-items: center;
   gap: 14px;
   font: inherit;
-  transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.18s ease, background 0.22s ease, border-color 0.22s ease;
 }
 
 .wish-card:active {
@@ -382,12 +401,12 @@ body {
 }
 
 .wish-card.is-open {
-  background: rgba(244, 201, 93, 0.14);
-  border-color: rgba(244, 201, 93, 0.5);
+  background: #fff3f8;
+  border-color: var(--accent-pink);
 }
 
 .wish-icon {
-  font-size: 1.5rem;
+  font-size: 1.65rem;
   flex-shrink: 0;
 }
 
@@ -398,12 +417,13 @@ body {
 }
 
 .wish-title {
-  font-weight: 600;
-  font-size: 0.98rem;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-main);
 }
 
 .wish-text {
-  font-size: 0.92rem;
+  font-size: 0.93rem;
   color: var(--text-muted);
   display: none;
 }
@@ -414,7 +434,8 @@ body {
 
 .wish-hint {
   font-size: 0.82rem;
-  color: var(--accent-gold);
+  font-weight: 600;
+  color: var(--accent-pink-deep);
 }
 
 .wish-card.is-open .wish-hint {
@@ -444,33 +465,34 @@ body {
   padding: 15px 24px;
   border: none;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--accent-gold) 0%, #f7d989 100%);
-  color: #16203a;
-  font-size: 1rem;
+  background: linear-gradient(135deg, var(--accent-pink) 0%, #f58cb4 100%);
+  color: #ffffff;
+  font-size: 1.02rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(244, 201, 93, 0.34);
+  box-shadow: 0 10px 24px rgba(239, 99, 150, 0.34);
   transition: transform 0.18s ease, box-shadow 0.2s ease;
 }
 
 .cta-button:active {
   transform: scale(0.96);
-  box-shadow: 0 6px 18px rgba(244, 201, 93, 0.26);
+  box-shadow: 0 6px 16px rgba(239, 99, 150, 0.25);
 }
 
 .confetti-toast {
-  min-height: 1.4em;
+  min-height: 1.5em;
   margin: 14px 0 0;
-  font-size: 0.95rem;
-  color: var(--accent-rose);
-  font-weight: 500;
+  font-size: 0.96rem;
+  color: var(--accent-pink-deep);
+  font-weight: 700;
 }
 
 .footer {
   text-align: center;
-  padding: 6px 0 12px;
-  color: rgba(248, 249, 252, 0.55);
-  font-size: 0.85rem;
+  padding: 6px 0 14px;
+  color: rgba(121, 73, 95, 0.8);
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
 .footer p {
@@ -484,9 +506,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: rgba(6, 10, 22, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(58, 28, 43, 0.88);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -504,8 +524,8 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.18);
   color: #fff;
   font-size: 1.15rem;
   cursor: pointer;
@@ -522,17 +542,19 @@ body {
 
 .lightbox-content img {
   max-width: 100%;
-  max-height: 72svh;
-  border-radius: 16px;
+  max-height: 74svh;
+  border-radius: 18px;
   object-fit: contain;
-  box-shadow: var(--shadow);
+  border: 3px solid #fff;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
 .lightbox-caption {
   margin: 0;
   text-align: center;
-  color: var(--text-muted);
-  font-size: 0.95rem;
+  color: #fff5f9;
+  font-size: 0.96rem;
+  font-weight: 600;
 }
 
 /* =====================================================================
@@ -540,8 +562,8 @@ body {
    ===================================================================== */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .reveal.is-visible {
@@ -568,7 +590,7 @@ body {
 @media (min-width: 560px) {
   .page {
     padding: 36px 24px 56px;
-    gap: 34px;
+    gap: 36px;
   }
 
   .card {

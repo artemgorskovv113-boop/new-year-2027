@@ -23,26 +23,11 @@
 
     const heroPhoto = document.getElementById("hero-photo");
     const heroFrame = heroPhoto?.closest(".hero-photo-frame");
-    const heroPlaceholder = document.getElementById("hero-placeholder");
-    if (heroPlaceholder) {
-      const label = heroPlaceholder.querySelector(".placeholder-label");
-      const hint = heroPlaceholder.querySelector(".placeholder-hint");
-      if (label) label.textContent = SITE_CONTENT.hero.photoPlaceholder;
-      if (hint) hint.textContent = SITE_CONTENT.hero.photoHint;
-    }
     if (heroPhoto && heroFrame) {
       heroPhoto.alt = SITE_CONTENT.hero.photoAlt;
-      heroPhoto.addEventListener("error", () => {
-        heroFrame.classList.add("is-missing");
-      });
-      heroPhoto.addEventListener("load", () => {
-        heroFrame.classList.remove("is-missing");
-      });
       heroPhoto.src = SITE_CONTENT.hero.photo;
       heroFrame.addEventListener("click", () => {
-        if (!heroFrame.classList.contains("is-missing")) {
-          openLightbox(SITE_CONTENT.hero.photo, SITE_CONTENT.hero.photoAlt);
-        }
+        openLightbox(SITE_CONTENT.hero.photo, SITE_CONTENT.hero.photoAlt);
       });
     }
 
@@ -68,30 +53,19 @@
       SITE_CONTENT.gallery.photos.forEach((item) => {
         const card = document.createElement("button");
         card.type = "button";
-        card.className = "gallery-item" + (item.wide ? " is-wide" : "");
+        card.className = "gallery-item" + (item.featured ? " is-featured" : "");
 
         const media = document.createElement("div");
         media.className = "gallery-media";
 
         const img = document.createElement("img");
         img.src = item.src;
-        img.alt = item.caption || item.placeholder || "Фотография";
+        img.alt = item.caption || "Фото Леры";
         img.loading = "lazy";
         img.decoding = "async";
-        img.addEventListener("error", () => card.classList.add("is-missing"));
-        img.addEventListener("load", () => card.classList.remove("is-missing"));
-
-        const placeholder = document.createElement("div");
-        placeholder.className = "photo-placeholder";
-        placeholder.innerHTML =
-          '<span class="placeholder-icon" aria-hidden="true">🖼️</span>' +
-          `<span class="placeholder-label"></span>` +
-          `<span class="placeholder-hint"></span>`;
-        placeholder.querySelector(".placeholder-label").textContent = item.placeholder || "Фото";
-        placeholder.querySelector(".placeholder-hint").textContent = item.hint || item.src;
+        if (item.position) img.style.objectPosition = item.position;
 
         media.appendChild(img);
-        media.appendChild(placeholder);
         card.appendChild(media);
 
         if (item.caption) {
@@ -102,9 +76,7 @@
         }
 
         card.addEventListener("click", () => {
-          if (!card.classList.contains("is-missing")) {
-            openLightbox(item.src, item.caption || "");
-          }
+          openLightbox(item.src, item.caption || "");
         });
 
         galleryGrid.appendChild(card);
@@ -222,70 +194,205 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
 
     items.forEach((el) => observer.observe(el));
   }
 
   /* -------------------------------------------------------------------
-     5. Анимация падающего снега (лёгкий Canvas)
+     5. Плавные качественные снежинки (предварительно отрисованные спрайты
+        + delta-time физика = стабильные 60/120 fps без лагов на телефонах)
      ------------------------------------------------------------------- */
+  function createSnowSprites() {
+    const sprites = [];
+
+    // 0: Мягкое светящееся пятнышко (боке)
+    {
+      const c = document.createElement("canvas");
+      c.width = 48;
+      c.height = 48;
+      const g = c.getContext("2d");
+      const grad = g.createRadialGradient(24, 24, 2, 24, 24, 22);
+      grad.addColorStop(0, "rgba(255,255,255,1)");
+      grad.addColorStop(0.45, "rgba(255,255,255,0.75)");
+      grad.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 48, 48);
+      sprites.push({ canvas: c, rotate: false });
+    }
+
+    // 1: Резная 6-лучевая снежинка (вариант А)
+    {
+      const c = document.createElement("canvas");
+      c.width = 64;
+      c.height = 64;
+      const g = c.getContext("2d");
+      g.translate(32, 32);
+      g.strokeStyle = "rgba(255,255,255,0.96)";
+      g.lineCap = "round";
+      g.lineWidth = 2.6;
+      for (let i = 0; i < 6; i++) {
+        g.save();
+        g.rotate((i * Math.PI) / 3);
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.lineTo(0, -24);
+        g.moveTo(0, -14);
+        g.lineTo(-6.5, -20);
+        g.moveTo(0, -14);
+        g.lineTo(6.5, -20);
+        g.moveTo(0, -8);
+        g.lineTo(-4, -12);
+        g.moveTo(0, -8);
+        g.lineTo(4, -12);
+        g.stroke();
+        g.restore();
+      }
+      sprites.push({ canvas: c, rotate: true });
+    }
+
+    // 2: Нежная снежинка с ромбиком (вариант Б)
+    {
+      const c = document.createElement("canvas");
+      c.width = 64;
+      c.height = 64;
+      const g = c.getContext("2d");
+      g.translate(32, 32);
+      g.strokeStyle = "rgba(255,244,249,0.95)";
+      g.fillStyle = "rgba(255,255,255,0.9)";
+      g.lineCap = "round";
+      g.lineWidth = 2.2;
+      for (let i = 0; i < 6; i++) {
+        g.save();
+        g.rotate((i * Math.PI) / 3);
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.lineTo(0, -22);
+        g.moveTo(0, -12);
+        g.lineTo(-6, -16);
+        g.moveTo(0, -12);
+        g.lineTo(6, -16);
+        g.stroke();
+        g.beginPath();
+        g.arc(0, -23, 2, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+      }
+      sprites.push({ canvas: c, rotate: true });
+    }
+
+    // 3: Нежная розовато-белая искорка
+    {
+      const c = document.createElement("canvas");
+      c.width = 48;
+      c.height = 48;
+      const g = c.getContext("2d");
+      g.translate(24, 24);
+      g.fillStyle = "rgba(255,255,255,0.95)";
+      g.beginPath();
+      g.moveTo(0, -18);
+      g.quadraticCurveTo(2, -2, 18, 0);
+      g.quadraticCurveTo(2, 2, 0, 18);
+      g.quadraticCurveTo(-2, 2, -18, 0);
+      g.quadraticCurveTo(-2, -2, 0, -18);
+      g.fill();
+      sprites.push({ canvas: c, rotate: true });
+    }
+
+    return sprites;
+  }
+
   function initSnow() {
     const canvas = document.getElementById("snow-canvas");
     const toggleBtn = document.getElementById("snow-toggle");
     if (!canvas || !canvas.getContext) return;
 
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: true });
+    const sprites = createSnowSprites();
     let width = 0;
     let height = 0;
     let flakes = [];
     let rafId = null;
+    let lastTime = 0;
     let enabled = !prefersReducedMotion;
 
+    function makeFlake(randomY) {
+      const depth = 0.35 + Math.random() * 0.65; // глубина для эффекта параллакса
+      const roll = Math.random();
+      let spriteIndex = 0;
+      if (roll > 0.72) spriteIndex = 1;
+      else if (roll > 0.48) spriteIndex = 2;
+      else if (roll > 0.36) spriteIndex = 3;
+
+      const baseSize = spriteIndex === 0 ? 12 : 18;
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -32,
+        size: baseSize * (0.65 + depth * 0.9),
+        speedY: (28 + Math.random() * 34) * depth, // пикселей в секунду
+        swayAmp: (8 + Math.random() * 14) * depth,
+        swayFreq: 0.55 + Math.random() * 0.7,
+        phase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.9,
+        alpha: 0.45 + depth * 0.48,
+        sprite: sprites[spriteIndex],
+      };
+    }
+
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(64, Math.max(28, Math.floor(width / 12)));
-      flakes = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: 1.2 + Math.random() * 2.6,
-        speedY: 0.45 + Math.random() * 0.95,
-        drift: (Math.random() - 0.5) * 0.45,
-        phase: Math.random() * Math.PI * 2,
-        opacity: 0.35 + Math.random() * 0.55,
-      }));
+      const count = Math.min(48, Math.max(26, Math.floor(width / 16)));
+      flakes = Array.from({ length: count }, () => makeFlake(true));
     }
 
-    function draw() {
-      ctx.clearRect(0, 0, width, height);
-      if (!enabled) return;
-
-      for (const f of flakes) {
-        f.y += f.speedY;
-        f.phase += 0.015;
-        f.x += f.drift + Math.sin(f.phase) * 0.3;
-
-        if (f.y > height + 6) {
-          f.y = -6;
-          f.x = Math.random() * width;
-        }
-        if (f.x > width + 6) f.x = -6;
-        if (f.x < -6) f.x = width + 6;
-
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity.toFixed(2)})`;
-        ctx.fill();
+    function frame(now) {
+      if (!enabled) {
+        rafId = null;
+        return;
       }
 
-      rafId = requestAnimationFrame(draw);
+      if (!lastTime) lastTime = now;
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.phase += f.swayFreq * dt;
+        f.y += f.speedY * dt;
+        f.x += Math.sin(f.phase) * f.swayAmp * dt;
+        if (f.sprite.rotate) f.rot += f.rotSpeed * dt;
+
+        if (f.y > height + 36) {
+          flakes[i] = makeFlake(false);
+          continue;
+        }
+        if (f.x > width + 36) f.x = -32;
+        if (f.x < -36) f.x = width + 32;
+
+        ctx.globalAlpha = f.alpha;
+        if (f.sprite.rotate) {
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.rot);
+          ctx.drawImage(f.sprite.canvas, -f.size / 2, -f.size / 2, f.size, f.size);
+          ctx.restore();
+        } else {
+          ctx.drawImage(f.sprite.canvas, f.x - f.size / 2, f.y - f.size / 2, f.size, f.size);
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      rafId = requestAnimationFrame(frame);
     }
 
     function syncButton() {
@@ -298,7 +405,8 @@
       enabled = !enabled;
       syncButton();
       if (enabled) {
-        if (!rafId) rafId = requestAnimationFrame(draw);
+        lastTime = 0;
+        if (!rafId) rafId = requestAnimationFrame(frame);
       } else {
         if (rafId) {
           cancelAnimationFrame(rafId);
@@ -308,14 +416,32 @@
       }
     });
 
-    window.addEventListener("resize", resize);
+    // Не тратим батарею и ресурсы, если вкладка свёрнута
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      } else if (enabled && !rafId) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(frame);
+      }
+    });
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 120);
+    });
+
     resize();
     syncButton();
-    if (enabled) rafId = requestAnimationFrame(draw);
+    if (enabled) rafId = requestAnimationFrame(frame);
   }
 
   /* -------------------------------------------------------------------
-     6. Анимация конфетти по кнопке
+     6. Конфетти в нежных розово-золотых оттенках
      ------------------------------------------------------------------- */
   function initConfetti() {
     const canvas = document.getElementById("confetti-canvas");
@@ -324,15 +450,16 @@
     if (!canvas || !canvas.getContext || !button) return;
 
     const ctx = canvas.getContext("2d");
-    const colors = ["#f4c95d", "#f6b8c8", "#ffffff", "#8ecae6", "#ffd166"];
+    const colors = ["#ff7aa8", "#ffb6d1", "#ffd166", "#ffffff", "#d8b4f8", "#f4a261"];
     let particles = [];
     let rafId = null;
+    let lastTime = 0;
     let width = 0;
     let height = 0;
     let clickCount = 0;
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.floor(width * dpr);
@@ -347,37 +474,44 @@
 
       for (let i = 0; i < amount; i++) {
         const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.45;
-        const speed = 5 + Math.random() * 9.5;
+        const speed = 280 + Math.random() * 440;
         particles.push({
           x: originX,
           y: originY,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.5,
-          size: 5 + Math.random() * 6,
+          vy: Math.sin(angle) * speed - 80,
+          size: 6 + Math.random() * 6,
           color: colors[Math.floor(Math.random() * colors.length)],
           rotation: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.25,
-          gravity: 0.22 + Math.random() * 0.08,
-          drag: 0.99,
+          vRot: (Math.random() - 0.5) * 10,
+          gravity: 560 + Math.random() * 200,
           life: 1,
-          decay: 0.008 + Math.random() * 0.006,
+          decay: 0.45 + Math.random() * 0.35,
         });
       }
 
-      if (!rafId) rafId = requestAnimationFrame(tick);
+      if (!rafId) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(tick);
+      }
     }
 
-    function tick() {
+    function tick(now) {
+      if (!lastTime) lastTime = now;
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
       ctx.clearRect(0, 0, width, height);
       particles = particles.filter((p) => p.life > 0);
 
       for (const p of particles) {
-        p.vx *= p.drag;
-        p.vy = p.vy * p.drag + p.gravity;
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rotation += p.vRot;
-        p.life -= p.decay;
+        const drag = Math.pow(0.45, dt);
+        p.vx *= drag;
+        p.vy = p.vy * drag + p.gravity * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.rotation += p.vRot * dt;
+        p.life -= p.decay * dt;
 
         ctx.save();
         ctx.translate(p.x, p.y);
