@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f9d8e6">
   <meta name="description" content="Новогодняя открытка для Леры от Артёма">
   <title>С Новым годом, Лера! 🎀</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
+
 <body>
   <!-- Фиксированный слой с котиками (отдельно от текста для плавной прокрутки) -->
   <div class="cat-pattern-layer" aria-hidden="true"></div>
@@ -31,38 +33,33 @@
       <div class="hero-photo-wrap">
         <div class="tape tape-top" aria-hidden="true"></div>
         <div class="hero-photo-frame" data-lightbox-trigger="hero">
-          <img
-            id="hero-photo"
-            src="images/hero.jpg"
-            alt="Лера возле новогодней ёлки"
-            loading="eager"
-            decoding="async"
-          >
+          <img id="hero-photo" src="images/hero.jpg" alt="Лера возле новогодней ёлки" loading="eager" decoding="async">
         </div>
         <!-- Маленький пушин-котик на углу фото -->
         <svg class="corner-kitty" viewBox="0 0 110 82" aria-hidden="true">
-          <path d="M18 56 C4 52 5 34 20 38" stroke="#9e878f" stroke-width="6" stroke-linecap="round" fill="none"/>
-          <ellipse cx="56" cy="50" rx="34" ry="24" fill="#c7b2b8" stroke="#6f525c" stroke-width="2.5"/>
+          <path d="M18 56 C4 52 5 34 20 38" stroke="#9e878f" stroke-width="6" stroke-linecap="round" fill="none" />
+          <ellipse cx="56" cy="50" rx="34" ry="24" fill="#c7b2b8" stroke="#6f525c" stroke-width="2.5" />
           <!-- Ушки -->
-          <path d="M32 34 L27 14 L46 27 Z" fill="#c7b2b8" stroke="#6f525c" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M66 27 L83 14 L80 34 Z" fill="#c7b2b8" stroke="#6f525c" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M34 30 L31 20 L41 27 Z" fill="#f7adc9"/>
-          <path d="M69 27 L79 20 L77 30 Z" fill="#f7adc9"/>
+          <path d="M32 34 L27 14 L46 27 Z" fill="#c7b2b8" stroke="#6f525c" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M66 27 L83 14 L80 34 Z" fill="#c7b2b8" stroke="#6f525c" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M34 30 L31 20 L41 27 Z" fill="#f7adc9" />
+          <path d="M69 27 L79 20 L77 30 Z" fill="#f7adc9" />
           <!-- Новогодняя шапочка -->
-          <path d="M40 24 Q55 -2 76 18 Z" fill="#f06e9c" stroke="#6f525c" stroke-width="2.2" stroke-linejoin="round"/>
-          <circle cx="78" cy="18" r="5.5" fill="#fffafc" stroke="#6f525c" stroke-width="2"/>
-          <rect x="38" y="21" width="32" height="7.5" rx="3.8" fill="#fffafc" stroke="#6f525c" stroke-width="2"/>
+          <path d="M40 24 Q55 -2 76 18 Z" fill="#f06e9c" stroke="#6f525c" stroke-width="2.2" stroke-linejoin="round" />
+          <circle cx="78" cy="18" r="5.5" fill="#fffafc" stroke="#6f525c" stroke-width="2" />
+          <rect x="38" y="21" width="32" height="7.5" rx="3.8" fill="#fffafc" stroke="#6f525c" stroke-width="2" />
           <!-- Мордочка -->
-          <circle cx="44" cy="48" r="2.8" fill="#4f333e"/>
-          <circle cx="67" cy="48" r="2.8" fill="#4f333e"/>
-          <path d="M51 51 Q55.5 56 60 51" stroke="#4f333e" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-          <ellipse cx="36" cy="53" rx="5.5" ry="3" fill="#f495b7"/>
-          <ellipse cx="75" cy="53" rx="5.5" ry="3" fill="#f495b7"/>
+          <circle cx="44" cy="48" r="2.8" fill="#4f333e" />
+          <circle cx="67" cy="48" r="2.8" fill="#4f333e" />
+          <path d="M51 51 Q55.5 56 60 51" stroke="#4f333e" stroke-width="2.2" stroke-linecap="round" fill="none" />
+          <ellipse cx="36" cy="53" rx="5.5" ry="3" fill="#f495b7" />
+          <ellipse cx="75" cy="53" rx="5.5" ry="3" fill="#f495b7" />
           <!-- Усики -->
-          <path d="M27 49 L17 46 M27 54 L17 56 M85 49 L95 46 M85 54 L95 56" stroke="#6f525c" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M27 49 L17 46 M27 54 L17 56 M85 49 L95 46 M85 54 L95 56" stroke="#6f525c" stroke-width="1.8"
+            stroke-linecap="round" />
           <!-- Лапки -->
-          <ellipse cx="38" cy="72" rx="7" ry="4.5" fill="#c7b2b8" stroke="#6f525c" stroke-width="2.2"/>
-          <ellipse cx="72" cy="72" rx="7" ry="4.5" fill="#c7b2b8" stroke="#6f525c" stroke-width="2.2"/>
+          <ellipse cx="38" cy="72" rx="7" ry="4.5" fill="#c7b2b8" stroke="#6f525c" stroke-width="2.2" />
+          <ellipse cx="72" cy="72" rx="7" ry="4.5" fill="#c7b2b8" stroke="#6f525c" stroke-width="2.2" />
         </svg>
       </div>
 
@@ -76,23 +73,24 @@
     <section id="letter-section" class="card letter-card reveal" aria-labelledby="letter-title">
       <!-- Пушин-котик с сердечком выглядывает над открыткой -->
       <svg class="letter-kitty" viewBox="0 0 130 78" aria-hidden="true">
-        <ellipse cx="65" cy="56" rx="40" ry="26" fill="#d1bcc3" stroke="#6f525c" stroke-width="2.5"/>
-        <path d="M36 38 L31 15 L52 29 Z" fill="#d1bcc3" stroke="#6f525c" stroke-width="2.5" stroke-linejoin="round"/>
-        <path d="M78 29 L99 15 L94 38 Z" fill="#d1bcc3" stroke="#6f525c" stroke-width="2.5" stroke-linejoin="round"/>
-        <path d="M39 34 L36 22 L47 29 Z" fill="#f9b5cf"/>
-        <path d="M83 29 L94 22 L91 34 Z" fill="#f9b5cf"/>
+        <ellipse cx="65" cy="56" rx="40" ry="26" fill="#d1bcc3" stroke="#6f525c" stroke-width="2.5" />
+        <path d="M36 38 L31 15 L52 29 Z" fill="#d1bcc3" stroke="#6f525c" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M78 29 L99 15 L94 38 Z" fill="#d1bcc3" stroke="#6f525c" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M39 34 L36 22 L47 29 Z" fill="#f9b5cf" />
+        <path d="M83 29 L94 22 L91 34 Z" fill="#f9b5cf" />
         <!-- Полоски -->
-        <rect x="57" y="31" width="5" height="10" rx="2.5" fill="#a88e96"/>
-        <rect x="65" y="30" width="5" height="11" rx="2.5" fill="#a88e96"/>
-        <rect x="73" y="31" width="5" height="10" rx="2.5" fill="#a88e96"/>
+        <rect x="57" y="31" width="5" height="10" rx="2.5" fill="#a88e96" />
+        <rect x="65" y="30" width="5" height="11" rx="2.5" fill="#a88e96" />
+        <rect x="73" y="31" width="5" height="10" rx="2.5" fill="#a88e96" />
         <!-- Глазки и ротик -->
-        <circle cx="51" cy="52" r="3" fill="#4f333e"/>
-        <circle cx="79" cy="52" r="3" fill="#4f333e"/>
-        <path d="M60 55 Q65 60 70 55" stroke="#4f333e" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-        <ellipse cx="42" cy="58" rx="6" ry="3.2" fill="#f598ba"/>
-        <ellipse cx="88" cy="58" rx="6" ry="3.2" fill="#f598ba"/>
+        <circle cx="51" cy="52" r="3" fill="#4f333e" />
+        <circle cx="79" cy="52" r="3" fill="#4f333e" />
+        <path d="M60 55 Q65 60 70 55" stroke="#4f333e" stroke-width="2.2" stroke-linecap="round" fill="none" />
+        <ellipse cx="42" cy="58" rx="6" ry="3.2" fill="#f598ba" />
+        <ellipse cx="88" cy="58" rx="6" ry="3.2" fill="#f598ba" />
         <!-- Розовое сердечко в лапках -->
-        <path d="M65 69 C65 63 55 63 55 70 C55 75 65 81 65 81 C65 81 75 75 75 70 C75 63 65 63 65 69 Z" fill="#ff7aa8" stroke="#6f525c" stroke-width="1.8"/>
+        <path d="M65 69 C65 63 55 63 55 70 C55 75 65 81 65 81 C65 81 75 75 75 70 C75 63 65 63 65 69 Z" fill="#ff7aa8"
+          stroke="#6f525c" stroke-width="1.8" />
       </svg>
 
       <h2 id="letter-title" class="section-title">Моё поздравление</h2>
@@ -140,7 +138,8 @@
   </div>
 
   <!-- Сначала подключаем тексты и пути к фото, потом логику -->
-  <script src="content.js?v=3"></script>
-  <script src="script.js?v=3"></script>
+  <script src="content.js?v=4"></script>
+  <script src="script.js?v=4"></script>
 </body>
+
 </html>
