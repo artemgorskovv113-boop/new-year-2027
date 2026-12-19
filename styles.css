@@ -1,0 +1,577 @@
+/* =====================================================================
+   Цвета и настройки оформления (легко поменять в одном месте)
+   ===================================================================== */
+:root {
+  --bg-top: #0b132b;
+  --bg-mid: #16223f;
+  --bg-bottom: #1e2d52;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.16);
+  --text-main: #f8f9fc;
+  --text-muted: rgba(248, 249, 252, 0.78);
+  --accent-gold: #f4c95d;
+  --accent-rose: #f6b8c8;
+  --shadow: 0 18px 42px rgba(4, 9, 24, 0.42);
+  --radius-lg: 24px;
+  --radius-md: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 20% 8%, rgba(244, 201, 93, 0.16), transparent 42%),
+    radial-gradient(circle at 85% 22%, rgba(246, 184, 200, 0.14), transparent 40%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
+  background-attachment: fixed;
+  line-height: 1.6;
+  overflow-x: hidden;
+  padding:
+    env(safe-area-inset-top, 0px)
+    env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px)
+    env(safe-area-inset-left, 0px);
+}
+
+/* Фоновые холсты для снега и конфетти */
+#snow-canvas,
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#snow-canvas {
+  z-index: 1;
+}
+
+#confetti-canvas {
+  z-index: 30;
+}
+
+/* Кнопка снега */
+.snow-toggle {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background: rgba(11, 19, 43, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-main);
+  font-size: 1.15rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+.snow-toggle:active {
+  transform: scale(0.92);
+}
+
+.snow-toggle.is-off {
+  opacity: 0.45;
+}
+
+/* Основная колонка — удобно и на телефоне, и на компьютере */
+.page {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 28px 18px 42px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* =====================================================================
+   Главный экран
+   ===================================================================== */
+.hero {
+  min-height: calc(100svh - 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 4px 12px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(244, 201, 93, 0.16);
+  border: 1px solid rgba(244, 201, 93, 0.42);
+  color: var(--accent-gold);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 8.2vw, 2.75rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  background: linear-gradient(180deg, #ffffff 0%, #f7e6c4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  margin: 0 0 24px;
+  max-width: 34ch;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.hero-photo-frame {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.hero-photo-frame img,
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-photo-frame.is-missing img,
+.gallery-item.is-missing img {
+  display: none;
+}
+
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(244, 201, 93, 0.16), transparent 55%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  color: var(--text-muted);
+}
+
+.hero-photo-frame.is-missing .photo-placeholder,
+.gallery-item.is-missing .photo-placeholder {
+  display: flex;
+}
+
+.placeholder-icon {
+  font-size: 2rem;
+  opacity: 0.9;
+}
+
+.placeholder-label {
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--text-main);
+}
+
+.placeholder-hint {
+  font-size: 0.78rem;
+  opacity: 0.75;
+}
+
+.scroll-hint {
+  margin-top: 22px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  padding: 6px 12px;
+}
+
+.scroll-arrow {
+  display: inline-block;
+  font-size: 1.15rem;
+  color: var(--accent-gold);
+  animation: gentle-bounce 2s ease-in-out infinite;
+}
+
+@keyframes gentle-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+/* =====================================================================
+   Общие карточки и заголовки
+   ===================================================================== */
+.card {
+  position: relative;
+  padding: 26px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+}
+
+.card-accent {
+  text-align: center;
+  font-size: 1.3rem;
+  color: var(--accent-gold);
+  margin-bottom: 6px;
+}
+
+.section-title {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--text-main);
+}
+
+.section-subtitle {
+  margin: 0 0 18px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Письмо */
+.letter-body p {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  color: rgba(248, 249, 252, 0.92);
+}
+
+.letter-body p:last-child {
+  margin-bottom: 0;
+}
+
+.letter-signature {
+  margin: 18px 0 0;
+  text-align: right;
+  font-weight: 600;
+  color: var(--accent-gold);
+  font-size: 1rem;
+}
+
+/* =====================================================================
+   Галерея
+   ===================================================================== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  box-shadow: 0 10px 26px rgba(4, 9, 24, 0.3);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  transition: transform 0.2s ease;
+}
+
+.gallery-item:active {
+  transform: scale(0.97);
+}
+
+.gallery-item.is-wide {
+  grid-column: 1 / -1;
+}
+
+.gallery-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.gallery-item.is-wide .gallery-media {
+  aspect-ratio: 16 / 10;
+}
+
+.gallery-caption {
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+  background: rgba(11, 19, 43, 0.45);
+}
+
+/* =====================================================================
+   Интерактивные карточки-пожелания
+   ===================================================================== */
+.wishes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.wish-card {
+  width: 100%;
+  min-height: 76px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: inherit;
+  transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.wish-card:active {
+  transform: scale(0.98);
+}
+
+.wish-card.is-open {
+  background: rgba(244, 201, 93, 0.14);
+  border-color: rgba(244, 201, 93, 0.5);
+}
+
+.wish-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.wish-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.wish-title {
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.wish-text {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  display: none;
+}
+
+.wish-card.is-open .wish-text {
+  display: block;
+}
+
+.wish-hint {
+  font-size: 0.82rem;
+  color: var(--accent-gold);
+}
+
+.wish-card.is-open .wish-hint {
+  display: none;
+}
+
+/* =====================================================================
+   Финальная карточка и кнопка конфетти
+   ===================================================================== */
+.finale-card {
+  text-align: center;
+}
+
+.finale-text {
+  margin: 0 0 20px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 300px;
+  padding: 15px 24px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent-gold) 0%, #f7d989 100%);
+  color: #16203a;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(244, 201, 93, 0.34);
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.cta-button:active {
+  transform: scale(0.96);
+  box-shadow: 0 6px 18px rgba(244, 201, 93, 0.26);
+}
+
+.confetti-toast {
+  min-height: 1.4em;
+  margin: 14px 0 0;
+  font-size: 0.95rem;
+  color: var(--accent-rose);
+  font-weight: 500;
+}
+
+.footer {
+  text-align: center;
+  padding: 6px 0 12px;
+  color: rgba(248, 249, 252, 0.55);
+  font-size: 0.85rem;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* =====================================================================
+   Лайтбокс для просмотра фото
+   ===================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(6, 10, 22, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.lightbox-content {
+  max-width: 100%;
+  max-height: 85svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 72svh;
+  border-radius: 16px;
+  object-fit: contain;
+  box-shadow: var(--shadow);
+}
+
+.lightbox-caption {
+  margin: 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* =====================================================================
+   Плавное появление блоков при прокрутке
+   ===================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .scroll-arrow {
+    animation: none;
+  }
+}
+
+@media (min-width: 560px) {
+  .page {
+    padding: 36px 24px 56px;
+    gap: 34px;
+  }
+
+  .card {
+    padding: 32px 28px;
+  }
+}

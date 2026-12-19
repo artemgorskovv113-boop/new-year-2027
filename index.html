@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Новогоднее поздравление для самой особенной">
+  <title>С Новым годом! ✨</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Холсты для анимаций (снег и конфетти) -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Плавающая кнопка включения/выключения снега -->
+  <button id="snow-toggle" class="snow-toggle" type="button" aria-label="Включить или выключить снег" title="Снег">
+    <span aria-hidden="true">❄️</span>
+  </button>
+
+  <main class="page">
+    <!-- 1. Главный экран (Hero) -->
+    <section class="hero reveal" aria-labelledby="hero-title">
+      <div class="badge" id="hero-badge">С Новым 2027 годом ✨</div>
+      <h1 id="hero-title" class="hero-title">Для тебя, моя любимая</h1>
+      <p id="hero-subtitle" class="hero-subtitle">
+        Здесь будет короткое тёплое вступление — 1–2 предложения, которые зададут настроение всей открытке.
+      </p>
+
+      <div class="hero-photo-frame" data-lightbox-trigger="hero">
+        <img
+          id="hero-photo"
+          src="images/hero.jpg"
+          alt="Главное новогоднее фото"
+          loading="eager"
+          decoding="async"
+        >
+        <div class="photo-placeholder" id="hero-placeholder">
+          <span class="placeholder-icon" aria-hidden="true">📷</span>
+          <span class="placeholder-label">Место для главного фото</span>
+          <span class="placeholder-hint">Замените файл images/hero.jpg</span>
+        </div>
+      </div>
+
+      <button id="scroll-down-btn" class="scroll-hint" type="button">
+        <span>Листай ниже</span>
+        <span class="scroll-arrow" aria-hidden="true">↓</span>
+      </button>
+    </section>
+
+    <!-- 2. Текст поздравления (Письмо) -->
+    <section id="letter-section" class="card letter-card reveal" aria-labelledby="letter-title">
+      <div class="card-accent" aria-hidden="true">✦</div>
+      <h2 id="letter-title" class="section-title">Моё поздравление</h2>
+      <div id="letter-body" class="letter-body"></div>
+      <p id="letter-signature" class="letter-signature"></p>
+    </section>
+
+    <!-- 3. Галерея фотографий -->
+    <section class="gallery-section reveal" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="section-title">Наши моменты</h2>
+      <p id="gallery-subtitle" class="section-subtitle"></p>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+
+    <!-- 4. Интерактивные пожелания (карточки-открытия) -->
+    <section class="wishes-section reveal" aria-labelledby="wishes-title">
+      <h2 id="wishes-title" class="section-title">Пожелания на новый год</h2>
+      <p class="section-subtitle">Нажми на любую карточку, чтобы открыть</p>
+      <div id="wishes-grid" class="wishes-grid"></div>
+    </section>
+
+    <!-- 5. Финальный интерактивный блок -->
+    <section class="card finale-card reveal" aria-labelledby="finale-title">
+      <h2 id="finale-title" class="section-title">Пусть сбываются мечты</h2>
+      <p id="finale-text" class="finale-text"></p>
+      <button id="confetti-btn" class="cta-button" type="button">
+        Запустить конфетти 🎉
+      </button>
+      <p id="confetti-toast" class="confetti-toast" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+      <p id="footer-text">Сделано с любовью • 2027</p>
+    </footer>
+  </main>
+
+  <!-- Лайтбокс для просмотра фото на весь экран -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" hidden>
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Закрыть">✕</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Сначала подключаем тексты и пути к фото, потом логику -->
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
