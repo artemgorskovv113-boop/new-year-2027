@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f9d8e6">
   <meta name="description" content="Новогодняя открытка для Леры от Артёма">
   <title>С Новым годом, Лера! 🎀</title>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 
 <body>
@@ -27,7 +27,13 @@
     <!-- 1. Главный экран (Hero) -->
     <section class="hero reveal" aria-labelledby="hero-title">
       <div class="badge" id="hero-badge">С Новым 2027 годом 🎀</div>
-      <h1 id="hero-title" class="hero-title">С Новым годом, Лера!</h1>
+      <div class="hero-title-wrap">
+        <svg class="snow-cap snow-cap-title" viewBox="0 0 320 26" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 24 C18 8 44 2 70 12 C96 2 128 0 156 10 C186 2 218 0 248 11 C274 2 300 8 320 22 L320 26 L0 26 Z" fill="#ffffff"/>
+          <path d="M0 24 C18 14 44 10 70 18 C96 10 128 8 156 17 C186 10 218 8 248 18 C274 10 300 14 320 24" fill="none" stroke="rgba(220,205,225,0.65)" stroke-width="2"/>
+        </svg>
+        <h1 id="hero-title" class="hero-title">С Новым годом, Лера!</h1>
+      </div>
       <p id="hero-subtitle" class="hero-subtitle"></p>
 
       <div class="hero-photo-wrap">
@@ -71,6 +77,10 @@
 
     <!-- 2. Текст поздравления (Письмо) -->
     <section id="letter-section" class="card letter-card reveal" aria-labelledby="letter-title">
+      <svg class="snow-cap snow-cap-card" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 26 C26 10 56 4 92 14 C122 4 156 2 190 12 C226 4 260 2 296 13 C330 4 366 8 400 26 L400 28 L0 28 Z" fill="#ffffff"/>
+        <path d="M12 24 C34 15 62 12 92 19 C126 11 160 10 190 18 C226 11 262 10 296 19 C328 12 362 14 388 24" fill="none" stroke="rgba(224,205,226,0.7)" stroke-width="2"/>
+      </svg>
       <!-- Пушин-котик с сердечком выглядывает над открыткой -->
       <svg class="letter-kitty" viewBox="0 0 130 78" aria-hidden="true">
         <ellipse cx="65" cy="56" rx="40" ry="26" fill="#d1bcc3" stroke="#6f525c" stroke-width="2.5" />
@@ -114,6 +124,10 @@
 
     <!-- 5. Финальный интерактивный блок -->
     <section class="card finale-card reveal" aria-labelledby="finale-title">
+      <svg class="snow-cap snow-cap-card" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 26 C26 10 56 4 92 14 C122 4 156 2 190 12 C226 4 260 2 296 13 C330 4 366 8 400 26 L400 28 L0 28 Z" fill="#ffffff"/>
+        <path d="M12 24 C34 15 62 12 92 19 C126 11 160 10 190 18 C226 11 262 10 296 19 C328 12 362 14 388 24" fill="none" stroke="rgba(224,205,226,0.7)" stroke-width="2"/>
+      </svg>
       <h2 id="finale-title" class="section-title">Пусть сбываются мечты</h2>
       <p id="finale-text" class="finale-text"></p>
       <button id="confetti-btn" class="cta-button" type="button">
@@ -138,8 +152,8 @@
   </div>
 
   <!-- Сначала подключаем тексты и пути к фото, потом логику -->
-  <script src="content.js?v=5"></script>
-  <script src="script.js?v=5"></script>
+  <script src="content.js?v=6"></script>
+  <script src="script.js?v=6"></script>
 </body>
 
 </html>

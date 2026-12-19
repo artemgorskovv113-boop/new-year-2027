@@ -207,95 +207,102 @@
   function createSnowSprites() {
     const sprites = [];
 
-    // 0: Мягкое светящееся пятнышко (боке)
+    // 0: Мягкое заметное снежное пятнышко с лёгкой тенью для контраста на розовом
     {
       const c = document.createElement("canvas");
-      c.width = 48;
-      c.height = 48;
+      c.width = 56;
+      c.height = 56;
       const g = c.getContext("2d");
-      const grad = g.createRadialGradient(24, 24, 2, 24, 24, 22);
+      const grad = g.createRadialGradient(28, 28, 3, 28, 28, 24);
       grad.addColorStop(0, "rgba(255,255,255,1)");
-      grad.addColorStop(0.45, "rgba(255,255,255,0.75)");
+      grad.addColorStop(0.55, "rgba(255,255,255,0.92)");
+      grad.addColorStop(0.82, "rgba(235,212,232,0.45)");
       grad.addColorStop(1, "rgba(255,255,255,0)");
       g.fillStyle = grad;
-      g.fillRect(0, 0, 48, 48);
+      g.fillRect(0, 0, 56, 56);
       sprites.push({ canvas: c, rotate: false });
     }
 
-    // 1: Резная 6-лучевая снежинка (вариант А)
+    // 1: Выразительная 6-лучевая снежинка (вариант А)
     {
       const c = document.createElement("canvas");
-      c.width = 64;
-      c.height = 64;
+      c.width = 72;
+      c.height = 72;
       const g = c.getContext("2d");
-      g.translate(32, 32);
-      g.strokeStyle = "rgba(255,255,255,0.96)";
+      g.translate(36, 36);
+      g.shadowColor = "rgba(182, 108, 146, 0.55)";
+      g.shadowBlur = 4;
+      g.strokeStyle = "rgba(255,255,255,1)";
       g.lineCap = "round";
-      g.lineWidth = 2.6;
+      g.lineWidth = 3.2;
+      for (let i = 0; i < 6; i++) {
+        g.save();
+        g.rotate((i * Math.PI) / 3);
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.lineTo(0, -27);
+        g.moveTo(0, -15);
+        g.lineTo(-7.5, -22);
+        g.moveTo(0, -15);
+        g.lineTo(7.5, -22);
+        g.moveTo(0, -9);
+        g.lineTo(-4.5, -13.5);
+        g.moveTo(0, -9);
+        g.lineTo(4.5, -13.5);
+        g.stroke();
+        g.restore();
+      }
+      sprites.push({ canvas: c, rotate: true });
+    }
+
+    // 2: Пушистая снежинка с бусинками (вариант Б)
+    {
+      const c = document.createElement("canvas");
+      c.width = 72;
+      c.height = 72;
+      const g = c.getContext("2d");
+      g.translate(36, 36);
+      g.shadowColor = "rgba(182, 108, 146, 0.5)";
+      g.shadowBlur = 4;
+      g.strokeStyle = "rgba(255,255,255,1)";
+      g.fillStyle = "rgba(255,255,255,1)";
+      g.lineCap = "round";
+      g.lineWidth = 2.8;
       for (let i = 0; i < 6; i++) {
         g.save();
         g.rotate((i * Math.PI) / 3);
         g.beginPath();
         g.moveTo(0, 0);
         g.lineTo(0, -24);
-        g.moveTo(0, -14);
-        g.lineTo(-6.5, -20);
-        g.moveTo(0, -14);
-        g.lineTo(6.5, -20);
-        g.moveTo(0, -8);
-        g.lineTo(-4, -12);
-        g.moveTo(0, -8);
-        g.lineTo(4, -12);
-        g.stroke();
-        g.restore();
-      }
-      sprites.push({ canvas: c, rotate: true });
-    }
-
-    // 2: Нежная снежинка с ромбиком (вариант Б)
-    {
-      const c = document.createElement("canvas");
-      c.width = 64;
-      c.height = 64;
-      const g = c.getContext("2d");
-      g.translate(32, 32);
-      g.strokeStyle = "rgba(255,244,249,0.95)";
-      g.fillStyle = "rgba(255,255,255,0.9)";
-      g.lineCap = "round";
-      g.lineWidth = 2.2;
-      for (let i = 0; i < 6; i++) {
-        g.save();
-        g.rotate((i * Math.PI) / 3);
-        g.beginPath();
-        g.moveTo(0, 0);
-        g.lineTo(0, -22);
-        g.moveTo(0, -12);
-        g.lineTo(-6, -16);
-        g.moveTo(0, -12);
-        g.lineTo(6, -16);
+        g.moveTo(0, -13);
+        g.lineTo(-6.5, -18);
+        g.moveTo(0, -13);
+        g.lineTo(6.5, -18);
         g.stroke();
         g.beginPath();
-        g.arc(0, -23, 2, 0, Math.PI * 2);
+        g.arc(0, -26, 2.5, 0, Math.PI * 2);
         g.fill();
         g.restore();
       }
       sprites.push({ canvas: c, rotate: true });
     }
 
-    // 3: Нежная розовато-белая искорка
+    // 3: Яркая снежная искорка
     {
       const c = document.createElement("canvas");
-      c.width = 48;
-      c.height = 48;
+      c.width = 56;
+      c.height = 56;
       const g = c.getContext("2d");
-      g.translate(24, 24);
-      g.fillStyle = "rgba(255,255,255,0.95)";
+      g.translate(28, 28);
+      g.shadowColor = "rgba(188, 118, 152, 0.48)";
+      g.shadowBlur = 4;
+      g.fillStyle = "rgba(255,255,255,1)";
       g.beginPath();
-      g.moveTo(0, -18);
-      g.quadraticCurveTo(2, -2, 18, 0);
-      g.quadraticCurveTo(2, 2, 0, 18);
-      g.quadraticCurveTo(-2, 2, -18, 0);
-      g.quadraticCurveTo(-2, -2, 0, -18);
+      g.moveTo(0, -20);
+      g.quadraticCurveTo(3, -3, 20, 0);
+      g.quadraticCurveTo(3, 3, 0, 20);
+      g.quadraticCurveTo(-3, 3, -20, 0);
+      g.quadraticCurveTo(-3, -3, 0, -20);
       g.fill();
       sprites.push({ canvas: c, rotate: true });
     }
@@ -325,18 +332,18 @@
       else if (roll > 0.48) spriteIndex = 2;
       else if (roll > 0.36) spriteIndex = 3;
 
-      const baseSize = spriteIndex === 0 ? 12 : 18;
+      const baseSize = spriteIndex === 0 ? 15 : 26;
       return {
         x: Math.random() * width,
-        y: randomY ? Math.random() * height : -32,
-        size: baseSize * (0.65 + depth * 0.9),
-        speedY: (28 + Math.random() * 34) * depth, // пикселей в секунду
-        swayAmp: (8 + Math.random() * 14) * depth,
+        y: randomY ? Math.random() * height : -40,
+        size: baseSize * (0.72 + depth * 0.95),
+        speedY: (34 + Math.random() * 40) * depth, // пикселей в секунду
+        swayAmp: (10 + Math.random() * 16) * depth,
         swayFreq: 0.55 + Math.random() * 0.7,
         phase: Math.random() * Math.PI * 2,
         rot: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.9,
-        alpha: 0.45 + depth * 0.48,
+        rotSpeed: (Math.random() - 0.5) * 0.95,
+        alpha: 0.68 + depth * 0.32,
         sprite: sprites[spriteIndex],
       };
     }
@@ -349,7 +356,7 @@
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(48, Math.max(26, Math.floor(width / 16)));
+      const count = Math.min(72, Math.max(42, Math.floor(width / 10)));
       flakes = Array.from({ length: count }, () => makeFlake(true));
     }
 
