@@ -304,48 +304,48 @@
   function createSnowSprites() {
     const sprites = [];
 
-    // 0: Мягкое заметное снежное пятнышко с лёгкой тенью для контраста на розовом
+    // 0: Объёмный снежок с чёткой мягкой обводкой, чтобы хорошо было видно на розовом
     {
       const c = document.createElement("canvas");
-      c.width = 56;
-      c.height = 56;
+      c.width = 64;
+      c.height = 64;
       const g = c.getContext("2d");
-      const grad = g.createRadialGradient(28, 28, 3, 28, 28, 24);
+      const grad = g.createRadialGradient(28, 26, 3, 32, 32, 26);
       grad.addColorStop(0, "rgba(255,255,255,1)");
-      grad.addColorStop(0.55, "rgba(255,255,255,0.92)");
-      grad.addColorStop(0.82, "rgba(235,212,232,0.45)");
-      grad.addColorStop(1, "rgba(255,255,255,0)");
+      grad.addColorStop(0.55, "rgba(255,255,255,0.98)");
+      grad.addColorStop(0.76, "rgba(218,176,204,0.82)");
+      grad.addColorStop(1, "rgba(218,176,204,0)");
       g.fillStyle = grad;
-      g.fillRect(0, 0, 56, 56);
+      g.fillRect(0, 0, 64, 64);
       sprites.push({ canvas: c, rotate: false });
     }
 
-    // 1: Выразительная 6-лучевая снежинка (вариант А)
+    // 1: Объёмная 6-лучевая снежинка (вариант А)
     {
       const c = document.createElement("canvas");
-      c.width = 72;
-      c.height = 72;
+      c.width = 80;
+      c.height = 80;
       const g = c.getContext("2d");
-      g.translate(36, 36);
-      g.shadowColor = "rgba(182, 108, 146, 0.55)";
-      g.shadowBlur = 4;
+      g.translate(40, 40);
+      g.shadowColor = "rgba(155, 76, 118, 0.62)";
+      g.shadowBlur = 5;
       g.strokeStyle = "rgba(255,255,255,1)";
       g.lineCap = "round";
-      g.lineWidth = 3.2;
+      g.lineWidth = 3.8;
       for (let i = 0; i < 6; i++) {
         g.save();
         g.rotate((i * Math.PI) / 3);
         g.beginPath();
         g.moveTo(0, 0);
-        g.lineTo(0, -27);
-        g.moveTo(0, -15);
-        g.lineTo(-7.5, -22);
-        g.moveTo(0, -15);
-        g.lineTo(7.5, -22);
-        g.moveTo(0, -9);
-        g.lineTo(-4.5, -13.5);
-        g.moveTo(0, -9);
-        g.lineTo(4.5, -13.5);
+        g.lineTo(0, -30);
+        g.moveTo(0, -17);
+        g.lineTo(-8.5, -24.5);
+        g.moveTo(0, -17);
+        g.lineTo(8.5, -24.5);
+        g.moveTo(0, -10);
+        g.lineTo(-5, -15);
+        g.moveTo(0, -10);
+        g.lineTo(5, -15);
         g.stroke();
         g.restore();
       }
@@ -355,29 +355,29 @@
     // 2: Пушистая снежинка с бусинками (вариант Б)
     {
       const c = document.createElement("canvas");
-      c.width = 72;
-      c.height = 72;
+      c.width = 80;
+      c.height = 80;
       const g = c.getContext("2d");
-      g.translate(36, 36);
-      g.shadowColor = "rgba(182, 108, 146, 0.5)";
-      g.shadowBlur = 4;
+      g.translate(40, 40);
+      g.shadowColor = "rgba(155, 76, 118, 0.58)";
+      g.shadowBlur = 5;
       g.strokeStyle = "rgba(255,255,255,1)";
       g.fillStyle = "rgba(255,255,255,1)";
       g.lineCap = "round";
-      g.lineWidth = 2.8;
+      g.lineWidth = 3.4;
       for (let i = 0; i < 6; i++) {
         g.save();
         g.rotate((i * Math.PI) / 3);
         g.beginPath();
         g.moveTo(0, 0);
-        g.lineTo(0, -24);
-        g.moveTo(0, -13);
-        g.lineTo(-6.5, -18);
-        g.moveTo(0, -13);
-        g.lineTo(6.5, -18);
+        g.lineTo(0, -27);
+        g.moveTo(0, -14);
+        g.lineTo(-7.5, -20);
+        g.moveTo(0, -14);
+        g.lineTo(7.5, -20);
         g.stroke();
         g.beginPath();
-        g.arc(0, -26, 2.5, 0, Math.PI * 2);
+        g.arc(0, -29, 3, 0, Math.PI * 2);
         g.fill();
         g.restore();
       }
@@ -387,19 +387,19 @@
     // 3: Яркая снежная искорка
     {
       const c = document.createElement("canvas");
-      c.width = 56;
-      c.height = 56;
+      c.width = 64;
+      c.height = 64;
       const g = c.getContext("2d");
-      g.translate(28, 28);
-      g.shadowColor = "rgba(188, 118, 152, 0.48)";
-      g.shadowBlur = 4;
+      g.translate(32, 32);
+      g.shadowColor = "rgba(155, 76, 118, 0.56)";
+      g.shadowBlur = 5;
       g.fillStyle = "rgba(255,255,255,1)";
       g.beginPath();
-      g.moveTo(0, -20);
-      g.quadraticCurveTo(3, -3, 20, 0);
-      g.quadraticCurveTo(3, 3, 0, 20);
-      g.quadraticCurveTo(-3, 3, -20, 0);
-      g.quadraticCurveTo(-3, -3, 0, -20);
+      g.moveTo(0, -22);
+      g.quadraticCurveTo(3.5, -3.5, 22, 0);
+      g.quadraticCurveTo(3.5, 3.5, 0, 22);
+      g.quadraticCurveTo(-3.5, 3.5, -22, 0);
+      g.quadraticCurveTo(-3.5, -3.5, 0, -22);
       g.fill();
       sprites.push({ canvas: c, rotate: true });
     }
@@ -429,18 +429,18 @@
       else if (roll > 0.48) spriteIndex = 2;
       else if (roll > 0.36) spriteIndex = 3;
 
-      const baseSize = spriteIndex === 0 ? 15 : 26;
+      const baseSize = spriteIndex === 0 ? 18 : 30;
       return {
         x: Math.random() * width,
-        y: randomY ? Math.random() * height : -40,
-        size: baseSize * (0.72 + depth * 0.95),
-        speedY: (34 + Math.random() * 40) * depth, // пикселей в секунду
-        swayAmp: (10 + Math.random() * 16) * depth,
+        y: randomY ? Math.random() * height : -48,
+        size: baseSize * (0.75 + depth * 0.95),
+        speedY: (38 + Math.random() * 44) * depth, // пикселей в секунду
+        swayAmp: (12 + Math.random() * 18) * depth,
         swayFreq: 0.55 + Math.random() * 0.7,
         phase: Math.random() * Math.PI * 2,
         rot: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.95,
-        alpha: 0.68 + depth * 0.32,
+        rotSpeed: (Math.random() - 0.5) * 1.0,
+        alpha: 0.78 + depth * 0.22,
         sprite: sprites[spriteIndex],
       };
     }
@@ -453,7 +453,7 @@
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(72, Math.max(42, Math.floor(width / 10)));
+      const count = Math.min(88, Math.max(52, Math.floor(width / 9)));
       flakes = Array.from({ length: count }, () => makeFlake(true));
     }
 

@@ -147,31 +147,17 @@ body {
   box-shadow: var(--shadow-soft);
 }
 
-.hero-title-wrap {
-  position: relative;
-  display: inline-block;
-  margin-top: 8px;
-}
-
 .snow-cap {
   position: absolute;
   pointer-events: none;
-  filter: drop-shadow(0 3px 4px rgba(176, 120, 148, 0.22));
-}
-
-.snow-cap-title {
-  top: -12px;
-  left: 6%;
-  width: 88%;
-  height: 20px;
-  z-index: 2;
+  filter: drop-shadow(0 2px 3px rgba(176, 120, 148, 0.2));
 }
 
 .snow-cap-card {
-  top: -16px;
-  left: 14px;
-  width: calc(100% - 28px);
-  height: 24px;
+  top: -11px;
+  left: 22px;
+  width: calc(100% - 44px);
+  height: 14px;
   z-index: 2;
 }
 
@@ -382,6 +368,86 @@ body {
 .together-label {
   font-size: 0.72rem;
   font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* =====================================================================
+   Статистика переписки
+   ===================================================================== */
+.stats-card {
+  text-align: center;
+  padding-top: 28px;
+}
+
+.stats-subtitle {
+  margin: -4px 0 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.stats-total {
+  background: linear-gradient(180deg, #fff6fa 0%, #ffe6f0 100%);
+  border: 1.5px solid rgba(235, 148, 184, 0.45);
+  border-radius: 18px;
+  padding: 14px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stats-total-num {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--accent-pink-deep);
+}
+
+.stats-total-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.stat-item {
+  background: #fffafd;
+  border: 1.5px solid rgba(235, 148, 184, 0.36);
+  border-radius: 16px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  box-shadow: 0 4px 10px rgba(176, 86, 125, 0.08);
+}
+
+.stat-icon {
+  font-size: 1.25rem;
+}
+
+.stat-num {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-main);
+}
+
+.stat-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent-pink-deep);
+}
+
+.stat-split {
+  font-size: 0.72rem;
+  font-weight: 600;
   color: var(--text-muted);
 }
 

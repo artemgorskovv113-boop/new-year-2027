@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f9d8e6">
   <meta name="description" content="Новогодняя открытка для Леры от Артёма">
   <title>С Новым годом, Лера! 🎀</title>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 
 <body>
@@ -27,13 +27,7 @@
     <!-- 1. Главный экран (Hero) -->
     <section class="hero reveal" aria-labelledby="hero-title">
       <div class="badge" id="hero-badge">С Новым 2027 годом 🎀</div>
-      <div class="hero-title-wrap">
-        <svg class="snow-cap snow-cap-title" viewBox="0 0 320 26" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 24 C18 8 44 2 70 12 C96 2 128 0 156 10 C186 2 218 0 248 11 C274 2 300 8 320 22 L320 26 L0 26 Z" fill="#ffffff"/>
-          <path d="M0 24 C18 14 44 10 70 18 C96 10 128 8 156 17 C186 10 218 8 248 18 C274 10 300 14 320 24" fill="none" stroke="rgba(220,205,225,0.65)" stroke-width="2"/>
-        </svg>
-        <h1 id="hero-title" class="hero-title">С Новым годом, Лера!</h1>
-      </div>
+      <h1 id="hero-title" class="hero-title">С Новым годом, Лера!</h1>
       <p id="hero-subtitle" class="hero-subtitle"></p>
 
       <div class="hero-photo-wrap">
@@ -136,6 +130,57 @@
       </div>
     </section>
 
+    <!-- 2.7. Статистика переписки (из result.json) -->
+    <section id="stats-section" class="card stats-card reveal" aria-labelledby="stats-title">
+      <svg class="snow-cap snow-cap-card" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 16 C32 4 74 3 118 10 C162 2 204 2 248 10 C292 2 342 3 400 16 L400 18 L0 18 Z" fill="#ffffff"/>
+      </svg>
+      <h2 id="stats-title" class="section-title">наша статистика</h2>
+      <p class="stats-subtitle">из переписки с 19 октября по 29 декабря</p>
+      <div class="stats-total">
+        <span class="stats-total-num">37 223</span>
+        <span class="stats-total-label">сообщений • Лера 21 954 · Артём 15 269</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-icon" aria-hidden="true">💗</span>
+          <span class="stat-num">197</span>
+          <span class="stat-name">«люблю»</span>
+          <span class="stat-split">Артём 119 · Лера 78</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon" aria-hidden="true">❤️</span>
+          <span class="stat-num">344</span>
+          <span class="stat-name">сердечек</span>
+          <span class="stat-split">Лера 247 · Артём 97</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon" aria-hidden="true">☀️</span>
+          <span class="stat-num">57</span>
+          <span class="stat-name">«доброе утро»</span>
+          <span class="stat-split">Артём 50 · Лера 7</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon" aria-hidden="true">🌙</span>
+          <span class="stat-num">52</span>
+          <span class="stat-name">«сладких снов»</span>
+          <span class="stat-split">Артём 35 · Лера 17</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon" aria-hidden="true">🥺</span>
+          <span class="stat-num">13</span>
+          <span class="stat-name">«скучаю»</span>
+          <span class="stat-split">Артём 7 · Лера 6</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon" aria-hidden="true">🐱</span>
+          <span class="stat-num">14</span>
+          <span class="stat-name">«котик / мяу»</span>
+          <span class="stat-split">Лера 10 · Артём 4</span>
+        </div>
+      </div>
+    </section>
+
     <!-- 3. Галерея фотографий -->
     <section class="gallery-section reveal" aria-labelledby="gallery-title">
       <h2 id="gallery-title" class="section-title">Самые милые моменты</h2>
@@ -182,8 +227,8 @@
   </div>
 
   <!-- Сначала подключаем тексты и пути к фото, потом логику -->
-  <script src="content.js?v=8"></script>
-  <script src="script.js?v=8"></script>
+  <script src="content.js?v=9"></script>
+  <script src="script.js?v=9"></script>
 </body>
 
 </html>
