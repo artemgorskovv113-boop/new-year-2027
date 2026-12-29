@@ -19,7 +19,15 @@
     // Главный экран
     setText("hero-badge", SITE_CONTENT.hero.badge);
     setText("hero-title", SITE_CONTENT.hero.title);
-    setText("hero-subtitle", SITE_CONTENT.hero.subtitle);
+    const heroSubtitle = document.getElementById("hero-subtitle");
+    if (heroSubtitle) {
+      if (SITE_CONTENT.hero.subtitle && SITE_CONTENT.hero.subtitle.trim()) {
+        heroSubtitle.textContent = SITE_CONTENT.hero.subtitle;
+        heroSubtitle.style.display = "";
+      } else {
+        heroSubtitle.style.display = "none";
+      }
+    }
 
     const heroPhoto = document.getElementById("hero-photo");
     const heroFrame = heroPhoto?.closest(".hero-photo-frame");
