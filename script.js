@@ -35,7 +35,7 @@
       heroPhoto.alt = SITE_CONTENT.hero.photoAlt;
       heroPhoto.src = SITE_CONTENT.hero.photo;
       heroFrame.addEventListener("click", () => {
-        openLightbox(SITE_CONTENT.hero.photo, SITE_CONTENT.hero.photoAlt);
+        openLightbox(0);
       });
     }
 
@@ -52,23 +52,24 @@
       });
     }
 
-    // Галерея
+    // Галерея (без подписей — чистые фото)
     setText("gallery-title", SITE_CONTENT.gallery.title);
     setText("gallery-subtitle", SITE_CONTENT.gallery.subtitle);
     const galleryGrid = document.getElementById("gallery-grid");
     if (galleryGrid) {
       galleryGrid.innerHTML = "";
-      SITE_CONTENT.gallery.photos.forEach((item) => {
+      SITE_CONTENT.gallery.photos.forEach((item, index) => {
         const card = document.createElement("button");
         card.type = "button";
         card.className = "gallery-item" + (item.featured ? " is-featured" : "");
+        card.setAttribute("aria-label", `Открыть фото ${index + 2}`);
 
         const media = document.createElement("div");
         media.className = "gallery-media";
 
         const img = document.createElement("img");
         img.src = item.src;
-        img.alt = item.caption || "Фото Леры";
+        img.alt = "Наше фото";
         img.loading = "lazy";
         img.decoding = "async";
         if (item.position) img.style.objectPosition = item.position;
@@ -76,15 +77,8 @@
         media.appendChild(img);
         card.appendChild(media);
 
-        if (item.caption) {
-          const caption = document.createElement("span");
-          caption.className = "gallery-caption";
-          caption.textContent = item.caption;
-          card.appendChild(caption);
-        }
-
         card.addEventListener("click", () => {
-          openLightbox(item.src, item.caption || "");
+          openLightbox(index + 1);
         });
 
         galleryGrid.appendChild(card);
@@ -145,18 +139,33 @@
   }
 
   /* -------------------------------------------------------------------
-     2. Лайтбокс для фотографий
+     2. Удобный лайтбокс (стрелки, свайпы на телефоне, клавиатура)
      ------------------------------------------------------------------- */
+  const allPhotos = [
+    SITE_CONTENT?.hero?.photo || "images/hero.jpg",
+    ...(SITE_CONTENT?.gallery?.photos?.map((p) => p.src) || []),
+  ];
+  let currentPhotoIndex = 0;
+
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
-  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxCounter = document.getElementById("lightbox-counter");
   const lightboxClose = document.getElementById("lightbox-close");
+  const lightboxPrev = document.getElementById("lightbox-prev");
+  const lightboxNext = document.getElementById("lightbox-next");
 
-  function openLightbox(src, caption) {
-    if (!lightbox || !lightboxImg) return;
-    lightboxImg.src = src;
-    lightboxImg.alt = caption || "Фотография";
-    if (lightboxCaption) lightboxCaption.textContent = caption || "";
+  function showPhoto(index) {
+    if (!allPhotos.length || !lightboxImg) return;
+    currentPhotoIndex = (index + allPhotos.length) % allPhotos.length;
+    lightboxImg.src = allPhotos[currentPhotoIndex];
+    if (lightboxCounter) {
+      lightboxCounter.textContent = `${currentPhotoIndex + 1} / ${allPhotos.length}`;
+    }
+  }
+
+  function openLightbox(index) {
+    if (!lightbox) return;
+    showPhoto(typeof index === "number" ? index : 0);
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
   }
@@ -169,12 +178,92 @@
   }
 
   lightboxClose?.addEventListener("click", closeLightbox);
+  lightboxPrev?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    showPhoto(currentPhotoIndex - 1);
+  });
+  lightboxNext?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    showPhoto(currentPhotoIndex + 1);
+  });
   lightbox?.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLightbox();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && lightbox && !lightbox.hidden) closeLightbox();
+    if (!lightbox || lightbox.hidden) return;
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowLeft") showPhoto(currentPhotoIndex - 1);
+    else if (e.key === "ArrowRight") showPhoto(currentPhotoIndex + 1);
   });
+
+  // Свайпы влево/вправо на телефоне
+  let touchStartX = 0;
+  let touchEndX = 0;
+  lightbox?.addEventListener(
+    "touchstart",
+    (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    },
+    { passive: true }
+  );
+  lightbox?.addEventListener(
+    "touchend",
+    (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchEndX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        if (diff < 0) showPhoto(currentPhotoIndex + 1);
+        else showPhoto(currentPhotoIndex - 1);
+      }
+    },
+    { passive: true }
+  );
+
+  /* -------------------------------------------------------------------
+     2.5. Счётчик, сколько мы вместе (с 10 августа 2026 года)
+     ------------------------------------------------------------------- */
+  function initTogetherCounter() {
+    const start = new Date(2026, 7, 10, 0, 0, 0); // 10 августа 2026 (месяц 7 = август)
+    const dEl = document.getElementById("t-days");
+    const hEl = document.getElementById("t-hours");
+    const mEl = document.getElementById("t-mins");
+    const sEl = document.getElementById("t-secs");
+    const dlEl = document.getElementById("t-days-label");
+    const hlEl = document.getElementById("t-hours-label");
+    const mlEl = document.getElementById("t-mins-label");
+    const slEl = document.getElementById("t-secs-label");
+    if (!dEl || !hEl || !mEl || !sEl) return;
+
+    function plural(n, one, few, many) {
+      const mod10 = n % 10;
+      const mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return one;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+      return many;
+    }
+
+    function update() {
+      const diffMs = Math.max(0, Date.now() - start.getTime());
+      const totalSecs = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSecs / 86400);
+      const hours = Math.floor((totalSecs % 86400) / 3600);
+      const mins = Math.floor((totalSecs % 3600) / 60);
+      const secs = totalSecs % 60;
+
+      dEl.textContent = String(days);
+      hEl.textContent = String(hours).padStart(2, "0");
+      mEl.textContent = String(mins).padStart(2, "0");
+      sEl.textContent = String(secs).padStart(2, "0");
+
+      if (dlEl) dlEl.textContent = plural(days, "день", "дня", "дней");
+      if (hlEl) hlEl.textContent = plural(hours, "час", "часа", "часов");
+      if (mlEl) mlEl.textContent = plural(mins, "минута", "минуты", "минут");
+      if (slEl) slEl.textContent = plural(secs, "секунда", "секунды", "секунд");
+    }
+
+    update();
+    setInterval(update, 1000);
+  }
 
   /* -------------------------------------------------------------------
      3. Плавная прокрутка от кнопки "Листай ниже"
@@ -560,6 +649,7 @@
   }
 
   hydrateContent();
+  initTogetherCounter();
   initReveal();
   initSnow();
   initConfetti();

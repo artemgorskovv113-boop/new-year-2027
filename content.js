@@ -24,77 +24,22 @@ const SITE_CONTENT = {
     signature: "Твой Артём 💗",
   },
 
-  // 3. Галерея фотографий (11 фото + 1 на главном экране = все 12 уникальных)
+  // 3. Галерея фотографий (без подписей — чистые фото, удобный просмотр свайпами и стрелками)
   gallery: {
     title: "наши фотки",
-    subtitle: "жми на любую, чтобы открыть поближе",
+    subtitle: "жми на любое фото — можно листать",
     photos: [
-      {
-        src: "images/p1.jpg",
-        caption: "обнимашки 💗",
-        position: "center 30%",
-        featured: false,
-      },
-      {
-        src: "images/p2.jpg",
-        caption: "мы ✨",
-        position: "center 25%",
-        featured: false,
-      },
-      {
-        src: "images/p3.jpg",
-        caption: "милая шапка 🐰",
-        position: "center 22%",
-        featured: false,
-      },
-      {
-        src: "images/p4.jpg",
-        caption: "розовая чёлка топ 💖",
-        position: "center 22%",
-        featured: false,
-      },
-      {
-        src: "images/p5.jpg",
-        caption: "капитан Лера ⚓",
-        position: "center 22%",
-        featured: false,
-      },
-      {
-        src: "images/p6.jpg",
-        caption: "самая красивая 🥺",
-        position: "center 25%",
-        featured: false,
-      },
-      {
-        src: "images/p7.jpg",
-        caption: "киберспортсменка 🎮",
-        position: "center 40%",
-        featured: false,
-      },
-      {
-        src: "images/p8.jpg",
-        caption: "клубочек в кресле 🐱",
-        position: "center 35%",
-        featured: false,
-      },
-      {
-        src: "images/p9.jpg",
-        caption: "режим улитки 🐌",
-        position: "center 35%",
-        featured: false,
-      },
-      {
-        src: "images/p10.jpg",
-        caption: "на прогулке 🌿",
-        position: "center 50%",
-        featured: false,
-      },
-      {
-        src: "images/p11.jpg",
-        caption: "на счастье ведь 😅✨",
-        position: "center 18%",
-        featured: true,
-      },
+      { src: "images/p1.jpg", position: "center 30%", featured: false },
+      { src: "images/p2.jpg", position: "center 25%", featured: false },
+      { src: "images/p3.jpg", position: "center 22%", featured: false },
+      { src: "images/p4.jpg", position: "center 22%", featured: false },
+      { src: "images/p5.jpg", position: "center 22%", featured: false },
+      { src: "images/p6.jpg", position: "center 25%", featured: false },
+      { src: "images/p7.jpg", position: "center 40%", featured: false },
+      { src: "images/p8.jpg", position: "center 35%", featured: false },
+      { src: "images/p9.jpg", position: "center 35%", featured: false },
+      { src: "images/p10.jpg", position: "center 50%", featured: false },
+      { src: "images/p11.jpg", position: "center 18%", featured: true },
     ],
   },
 

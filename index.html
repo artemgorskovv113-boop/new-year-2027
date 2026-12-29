@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f9d8e6">
   <meta name="description" content="Новогодняя открытка для Леры от Артёма">
   <title>С Новым годом, Лера! 🎀</title>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 
 <body>
@@ -108,6 +108,34 @@
       <p id="letter-signature" class="letter-signature"></p>
     </section>
 
+    <!-- 2.5. Счётчик, сколько мы вместе -->
+    <section id="together-section" class="card together-card reveal" aria-labelledby="together-title">
+      <svg class="snow-cap snow-cap-card" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 26 C26 10 56 4 92 14 C122 4 156 2 190 12 C226 4 260 2 296 13 C330 4 366 8 400 26 L400 28 L0 28 Z" fill="#ffffff"/>
+        <path d="M12 24 C34 15 62 12 92 19 C126 11 160 10 190 18 C226 11 262 10 296 19 C328 12 362 14 388 24" fill="none" stroke="rgba(224,205,226,0.7)" stroke-width="2"/>
+      </svg>
+      <h2 id="together-title" class="section-title">мы вместе уже</h2>
+      <p class="together-date">с 10 августа 2026 года 💗</p>
+      <div class="together-grid" aria-live="polite">
+        <div class="together-box">
+          <span id="t-days" class="together-num">0</span>
+          <span id="t-days-label" class="together-label">дней</span>
+        </div>
+        <div class="together-box">
+          <span id="t-hours" class="together-num">00</span>
+          <span id="t-hours-label" class="together-label">часов</span>
+        </div>
+        <div class="together-box">
+          <span id="t-mins" class="together-num">00</span>
+          <span id="t-mins-label" class="together-label">минут</span>
+        </div>
+        <div class="together-box">
+          <span id="t-secs" class="together-num">00</span>
+          <span id="t-secs-label" class="together-label">секунд</span>
+        </div>
+      </div>
+    </section>
+
     <!-- 3. Галерея фотографий -->
     <section class="gallery-section reveal" aria-labelledby="gallery-title">
       <h2 id="gallery-title" class="section-title">Самые милые моменты</h2>
@@ -142,18 +170,20 @@
     </footer>
   </main>
 
-  <!-- Лайтбокс для просмотра фото на весь экран -->
+  <!-- Лайтбокс для просмотра фото на весь экран (свайпы + стрелки) -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" hidden>
     <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Закрыть">✕</button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Предыдущее фото">‹</button>
     <div class="lightbox-content">
-      <img id="lightbox-img" src="" alt="">
-      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <img id="lightbox-img" src="" alt="Фотография">
+      <p id="lightbox-counter" class="lightbox-counter"></p>
     </div>
+    <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Следующее фото">›</button>
   </div>
 
   <!-- Сначала подключаем тексты и пути к фото, потом логику -->
-  <script src="content.js?v=7"></script>
-  <script src="script.js?v=7"></script>
+  <script src="content.js?v=8"></script>
+  <script src="script.js?v=8"></script>
 </body>
 
 </html>
